@@ -10,7 +10,11 @@ Design canvases.
 
 ## Install in Claude Code
 
-Copy `skills/design-craft` into a skills directory:
+```
+git clone https://github.com/LaniakeaSpaceInc/design-craft.git
+```
+
+Then copy `skills/design-craft` into a skills directory:
 
 - `~/.claude/skills/design-craft` — every project on this machine
 - `.claude/skills/design-craft` — one project
