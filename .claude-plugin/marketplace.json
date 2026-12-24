@@ -1,0 +1,19 @@
+{
+  "name": "design-craft",
+  "description": "The design-craft skill, delivered by release.",
+  "owner": {
+    "name": "LaniakeaSpaceInc",
+    "url": "https://github.com/LaniakeaSpaceInc"
+  },
+  "plugins": [
+    {
+      "name": "design-craft",
+      "description": "A design skill for AI agents: deliberate type, color, layout, motion and copy, on an accessibility and interaction floor.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/LaniakeaSpaceInc/design-craft.git",
+        "ref": "v1.0.0"
+      }
+    }
+  ]
+}

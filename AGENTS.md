@@ -2,11 +2,15 @@
 
 `design-craft` is a design skill for AI coding agents, prepared for public release.
 
-- The skill is `skills/design-craft/` and nothing else. Everything in that folder ships
-  to users, so tests, notes and experiments stay out of it.
-- `~/.claude/skills/design-craft` is a junction to that folder: edits take effect in
-  every local Claude Code session at once. Do not move or rename the folder without
-  re-pointing the junction.
+- The whole repository ships to users as the plugin, but only `skills/design-craft/`
+  is loaded as the skill. Tests, notes and experiments stay out of that folder, and
+  nothing large or private belongs in any tracked file.
+- The names `design-craft` (marketplace, plugin, skill) are public; renaming one breaks
+  installs. Leave `version` out of both manifests: the release tag is the only version.
+- On the maintainer's machine `~/.claude/skills/design-craft` is a junction to the skill
+  folder: edits take effect in every local Claude Code session at once. It replaces
+  installing the plugin there; having both loads the skill twice. Do not move or rename
+  the folder without re-pointing the junction.
 - `playground/` is gitignored; use it for pages generated while trying the skill.
 - Everything here becomes public, history included: no personal paths, emails, client
   names or client designs.
@@ -14,3 +18,13 @@
   `skills/design-craft/ATTRIBUTION.md`, after checking that its license allows it.
 - State each rule in one reference file and point to it from the others. Copies drift.
 - Numbers need a source or a measurement; popular "laws" often lack one.
+
+## Release
+
+Pushing to `main` alone releases nothing: users get the tag that `ref` in
+`.claude-plugin/marketplace.json` names. To release, for example, `v1.1.0`:
+
+1. Set `ref` to `v1.1.0`, run `claude plugin validate .` and commit.
+2. Tag that same commit: `git tag v1.1.0`.
+3. Push both together: `git push --atomic origin main v1.1.0`. A `ref` whose tag is not
+   on GitHub breaks installs.

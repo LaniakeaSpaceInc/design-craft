@@ -1,0 +1,10 @@
+{
+  "name": "design-craft",
+  "description": "A design skill for AI agents: deliberate type, color, layout, motion and copy, on an accessibility and interaction floor.",
+  "author": {
+    "name": "LaniakeaSpaceInc",
+    "url": "https://github.com/LaniakeaSpaceInc"
+  },
+  "homepage": "https://github.com/LaniakeaSpaceInc/design-craft",
+  "license": "Apache-2.0"
+}

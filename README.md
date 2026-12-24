@@ -8,44 +8,84 @@ floor of accessibility and interaction rules.
 It covers landing pages, product UI, dashboards, screen flows, print pieces and Claude
 Design canvases.
 
-## Install in Claude Code
+## Install
+
+Pick the app you use. In Claude Code and the Claude apps, updates are off until you switch
+them on, so do both steps. Codex needs only the install.
+
+If you copied the skill into `~/.claude/skills` or a project's `.claude/skills` earlier,
+delete that copy first, or the skill loads twice.
+
+### Claude Code
+
+1. In a terminal (needs Claude Code 2.1.292 or later):
+
+   ```
+   claude plugin install design-craft --marketplace https://github.com/LaniakeaSpaceInc/design-craft.git
+   ```
+
+2. Start `claude`, open `/plugin` → **Marketplaces** → **design-craft** and turn on
+   auto-update. If your app has no `/plugin` panel, paste this to Claude instead:
+
+   > In `~/.claude/settings.json`, set `"autoUpdate": true` on the `design-craft` entry
+   > of `extraKnownMarketplaces`, next to its `source`. Change nothing else.
+
+Restart Claude Code or run `/reload-plugins` to load the skill. Later versions download
+in the background, up to about ten minutes after the first message of a session, and load
+the same way.
+
+### Codex
+
+In a terminal:
+
+```
+codex plugin marketplace add https://github.com/LaniakeaSpaceInc/design-craft.git
+codex plugin add design-craft@design-craft
+```
+
+Codex checks for a new version each time it starts. To check by hand, run
+`codex plugin marketplace upgrade`.
+
+### Claude apps (chat and Cowork)
+
+1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose
+   **Add** → **Add marketplace**, enter `LaniakeaSpaceInc/design-craft`, then add the
+   **design-craft** plugin.
+2. Turn on **Sync automatically** for the marketplace.
+
+Claude Code in a terminal signed in to the same account gets the plugin too.
+
+## Use
+
+Ask for design work and the skill loads by itself, or call it by name. In Claude Code the
+command is `/design-craft:design-craft`:
+
+```
+/design-craft:design-craft landing page for a small ceramics studio, one booking button
+/design-craft:design-craft audit the settings screen
+/design-craft:design-craft make the pricing section bolder
+```
+
+## Work on the skill
+
+Clone the repository and link the skill folder, so edits take effect at once. The link
+replaces the plugin: do not install both. The command is then `/design-craft`.
 
 ```
 git clone https://github.com/LaniakeaSpaceInc/design-craft.git
+cd design-craft
 ```
-
-Then copy `skills/design-craft` into a skills directory:
-
-- `~/.claude/skills/design-craft` — every project on this machine
-- `.claude/skills/design-craft` — one project
-
-To keep it in step with a clone, link it instead. From the repository root:
 
 ```bash
 # macOS, Linux
+mkdir -p ~/.claude/skills
 ln -s "$PWD/skills/design-craft" ~/.claude/skills/design-craft
 ```
 
 ```powershell
 # Windows; a junction needs no administrator rights
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\design-craft" -Target "$PWD\skills\design-craft"
-```
-
-## Install on claude.ai
-
-Zip the `skills/design-craft` folder itself, so the archive contains
-`design-craft/SKILL.md`, and upload it in the Skills settings. Code execution must be
-enabled on the account. An uploaded copy does not update itself; upload again after a
-change.
-
-## Use
-
-Ask for design work and the skill loads by itself, or call it with `/design-craft`:
-
-```
-/design-craft landing page for a small ceramics studio, one booking button
-/design-craft audit the settings screen
-/design-craft make the pricing section bolder
 ```
 
 ## What is inside
