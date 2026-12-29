@@ -19,6 +19,19 @@
 - State each rule in one reference file and point to it from the others. Copies drift.
 - Numbers need a source or a measurement; popular "laws" often lack one.
 
+## Measuring a change
+
+A rule stays only if rendered pages are better with it. Test sessions are paid for. In December
+2026 one page cost about $1.60 on Fable 5.2 and $0.30 on Sonnet 5.6, and one blind verdict cost
+$0.11 to $0.25.
+
+- Before the first run, name the question, count the runs and get the owner's yes to the sum.
+  Stop when it is spent.
+- Set aside the money for the final comparison first: no skill, `main` and the new version, on
+  briefs nobody tuned against.
+- Screen on the cheapest model with one run per brief, and drop versions that lose.
+- Report what has been spent after every batch.
+
 ## Release
 
 Pushing to `main` alone releases nothing: users get the tag that `ref` in
