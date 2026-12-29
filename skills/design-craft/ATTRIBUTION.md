@@ -1,39 +1,43 @@
 # Attribution
 
-`design-craft` is an adaptation that merges four upstream sources into one skill
-sized for Claude Design (multi-artboard `.dc.html` canvases) and for general
-frontend design work. Every file here has been modified from its source.
+`design-craft` merges four open sources with rules of its own into one skill, for Claude Design
+canvases and for web, product and print design elsewhere. Every file here differs from its
+source. The rules are restated in this project's words, regrouped and shortened.
 
-| Source | Author | License | What was taken |
-|---|---|---|---|
-| [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill | Anthropic | Apache-2.0 | The studio stance, grounding in a subject, the token-system + self-critique process, the AI-default calibration, and the writing-in-design guidance |
-| [Impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | The craft floor and refuse list, visitor modes, and the refinement passes (bolder / quieter / distill / polish / delight), plus the typography, color and layout method |
-| [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Vercel Labs | MIT | The mechanical interface floor: keyboard, forms, state, feedback, touch, performance, hydration, theming |
-| [skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | Motion values: frequency rule, press scale, durations, curves, swipe velocity |
+| Source | Author | License | Read at | What was taken |
+|---|---|---|---|---|
+| [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Anthropic | Apache-2.0 | `41bbe19` | Grounding choices in the subject, a short plan of color, type and layout checked against the generic answer before any code, one bold place with quiet around it, most of the default looks named in `craft-floor.md`, writing for the reader |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | `98b3a9d` | A craft floor read right before markup, the jobs a page can have, light or dark chosen by the scene of use, the named passes and what each one covers, the ease-out curve |
+| [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Vercel Labs | MIT | `434b7f9` | Most of `interface-rules.md`: keyboard and focus, targets, forms, waiting, browser details |
+| [skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `3ee2f06` | Most of `motion.md`: how often a motion is seen, durations, the in-out curve, press scale, how a swipe is judged |
 
-## What was changed
+## Facts and numbers from elsewhere
 
-- **Collapsed to one skill** with progressive-disclosure references, instead of a
-  23-command tool with scripts, hooks and a browser detector. None of Impeccable's
-  runtime tooling (`detect.mjs`, hooks, live mode, `PRODUCT.md`/`DESIGN.md`
-  artifacts) survives — it cannot run inside Claude Design.
-- **Added `canvas.md`**: how the artboard model, the direct-manipulation editor, font
-  and image loading, export and print pagination change authoring decisions. The facts
-  about the format come from Anthropic's Claude Design; the wording is this project's.
-- **Vercel's guidelines were re-scoped**: the list is presented as the floor for
-  interactive work, with a note that static mockups skip the hydration and
-  performance sections.
-- **Overlaps were deduplicated** rather than concatenated. Where the sources
-  disagreed in emphasis, the stricter rule was kept (for example: an eyebrow
-  above a heading needs an explicit request, not just a fitting brief).
-- **Added target distance, choice and response-time rules** to `interface-rules.md`,
-  paraphrased from Nielsen Norman Group on
-  [Fitts's law](https://www.nngroup.com/articles/fitts-law/) and
-  [response times](https://www.nngroup.com/articles/response-times-3-important-limits/),
-  and from web.dev on [INP](https://web.dev/articles/inp).
-- **Left out on purpose:** the "400ms Doherty threshold" (the figure does not appear
-  in the text of the 1982 IBM article it is credited to) and "7±2 items" as a menu
-  limit (it describes working memory, not visible lists).
+Only the fact was taken, never the wording.
+
+- Contrast, target size and the five-second limit on moving content:
+  [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+- Distance and size of targets, and the one- and ten-second limits of waiting: Nielsen Norman
+  Group on [Fitts's law](https://www.nngroup.com/articles/fitts-law/) and
+  [response times](https://www.nngroup.com/articles/response-times-3-important-limits/).
+- 45-75 characters a line: Bringhurst, as applied to the web by
+  [Richard Rutter](http://webtypography.net/2.1.2).
+- 12pt for text in the hand:
+  [GOV.UK](https://www.gov.uk/government/publications/inclusive-communication/accessible-communication-formats).
+- About 20pt for every meter of distance: worked out from the tables of
+  [NTU Library](https://libguides.ntu.edu.sg/posterdesign/text-fonts) (30pt at 1.8 m, 48pt at
+  3 m, 72pt at 4.2 m) and the
+  [Knight ADRC](https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/)
+  (32pt at 1.5 m, 160pt at 7.5 m).
+- Bars that start at zero:
+  [Office for National Statistics](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines).
+- How the canvas format of Claude Design works, and the margins in `print.md`: Anthropic's
+  documentation of that format, read in December 2026. `canvas.md` has not been checked by
+  rendering.
+
+Left out on purpose: the "400ms Doherty threshold", a figure that does not appear in the 1982 IBM
+article it is credited to, and "7±2 items" as a limit for menus, which describes working memory
+and not visible lists.
 
 ## Licenses
 
@@ -44,8 +48,8 @@ Adapted from Apache-2.0 work: `frontend-design` (Anthropic) and Impeccable (Copy
 
 Adapted from MIT-licensed work, under the notice below:
 
-- Web Interface Guidelines — Copyright (c) 2025 Vercel Labs
-- skills — Copyright (c) 2026 Emil Kowalski
+- Web Interface Guidelines, Copyright (c) 2025 Vercel Labs
+- skills, Copyright (c) 2026 Emil Kowalski
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this
 > software and associated documentation files (the "Software"), to deal in the Software

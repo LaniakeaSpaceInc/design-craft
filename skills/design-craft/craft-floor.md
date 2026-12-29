@@ -1,83 +1,101 @@
 # Craft floor
 
-Load this immediately before writing markup — not during planning. Build without
-announcing the checklist. A pinned brief or a committed visual world overrides
-anything here; your own habit does not.
+Read this right before writing markup. The request and the chosen idea outrank anything here.
 
-## Verify on the built result
+## True and finished
 
-Each item is a check on what rendered, not on what you intended. Run them
-together in one batched inspection round.
+- The page looks finished. It has no brackets, dashed boxes, highlighted gaps, "Name Here" or
+  empty photo frames.
+- The page is true. Never present made-up people, numbers, prices, quotes, logos, addresses,
+  commands or promises as the client's.
+- Write with the facts you have and leave out the rest. "Three doctors, every day until ten" is
+  a strong line. Three cards reading "First Last" are an empty form, and a made-up street is
+  worse than no street.
+- A business with no name yet is called what it is, "Ceramics studio".
+- A section the client asked for without giving its content keeps its real size and structure,
+  with one plain line where the content will go. That line does not apologize or ask for
+  anything.
+- Use a stand-in only for a fact the page cannot work without, such as the number to call.
+  Write one that nobody can take for real, such as (000) 000-0000, in the final style. The
+  address a button writes to stays in the link and off the page.
+- Never make up something people copy or run, such as an install command. Link to where the
+  real one is.
+- Sample data that shows how a product works is fine if the page says once that it is an
+  example.
 
-- **Contrast** — body and placeholder text ≥ 4.5:1, large text (≥ 24px, or ≥ 19px
-  bold) ≥ 3:1, controls and focus indicators ≥ 3:1. On colored surfaces, tint
-  secondary text from that hue or from the foreground. Never gray on color.
-- **Depth** — shadows carry an offset *and* a soft blur. A zero-offset colored halo
-  is decoration, not depth. Layer ambient and direct light; keep hue consistent
-  across borders, shadows and text; nested radii are concentric (inner = outer
-  minus the padding between them, never below 0); get crisp edges from a
-  semi-transparent border plus the shadow.
-- **Spacing** — tight groups, generous separation, more space above a heading than
-  below it. Read the computed values rather than eyeballing.
-- **Type** — body measure 45–75 characters (about 50–60ch), display max ~6rem,
-  tracking floor -0.04em, balanced headings, obvious steps in both scale and
-  weight. Run the *real* copy at every breakpoint and fix what overflows.
-- **Motion** — one authored moment, not scattered effects, and not one identical
-  entrance on every section. Exponential ease-out from an already-visible default.
-  Controls react to the press; nothing seen all day long travels. Values are in
-  `motion.md`.
-- **States** — hover, focus, active, disabled, loading, error, empty. Plus real
-  content, working controls, responsive composition and visible keyboard focus.
-- **Browser surfaces** — the parts you did not draw still carry the design. Text
-  selection, the caret, scrollbars, focus rings, underline offset, and the
-  numerals in tabular data all ship with defaults that belong to no design
-  system. Theme them from the palette. This is the cheapest signal that a page
-  was built rather than assembled, and the one most reliably skipped.
-- **Copy** — the product's own language. Controls name their action; errors name
-  the problem and the recovery.
-- **Coverage** — every brief requirement present and findable within seconds.
+## Composition
 
-## Refuse
+- One thing dominates the first screen. Empty space is deliberate: no blank half, no orphan in
+  the last row, no column that ends early.
+- Header, hero and sections share the same edges. Group by distance first, and add a rule or a
+  box only when distance is not enough.
+- Space is tight inside a group and generous between groups. A heading sits closer to its own
+  text than to the block above.
+- The phone gets its own composition. Nothing is wider than the screen. Rebuild wide tables and
+  code as lists, or let them scroll inside a frame that shows there is more. A sticky bar never
+  covers content.
 
-These are the category's defaults, not bans — the brief's own words can earn any
-of them. Reaching for one while the axis is free means you were not deciding.
-Recognizing that means rewriting the element, not softening it.
+## Type
 
-### Page scaffolds
+- Prose runs 45 to 75 characters a line, about 50 to 60ch, at 16px or more. What people must
+  read or act on is never the smallest text on the page.
+- Use few text styles, with obvious steps in size and weight between them. The same role looks
+  the same everywhere.
+- Load real typefaces with fallbacks, and check that they rendered in every script and weight.
+- Balance headings (`text-wrap: balance`), use curly quotes, keep a number and its unit
+  together, and align figures in columns with `font-variant-numeric: tabular-nums`.
 
-- Same-size cards of icon + heading + text *as* the page structure. Cards are the
-  lazy container; nested cards are always wrong.
-- The hero-metric template: big number, small label, supporting stats, accent.
-- A kicker or eyebrow above a heading. The strictest item here: only an
-  explicit request for one earns it back. The heading carries its own weight.
-- Section numbers (01 / 02 / 03) unless the sequence itself carries information
-  the reader needs.
-- A modal for a task that needs neither interruption nor protected focus.
+## Color
 
-### Surface habits
+- Contrast is 4.5:1 or better for body text, and 3:1 for large text (24px, or 19px bold),
+  controls and focus rings.
+- Secondary text on a colored background takes a tint of that color. Gray or transparent text
+  looks washed out there.
+- Give the strongest color to one area or one role. Decoration never uses the color of the
+  primary action.
+- When color has a meaning, a word, a shape or a position says the same.
+- Choose the colors of a dark theme one by one instead of inverting the light ones, and set
+  `color-scheme`.
 
-- Gradient text. Emphasis comes from weight or size.
-- Glass and blur as decoration rather than as a specific, motivated effect.
-- A colored `border-left` or `border-right` above 1px on cards, list items,
-  callouts or alerts.
-- Hard offset shadows (`box-shadow: 4px 4px 0`) outside a world that is genuinely
-  neobrutalist. The zero-blur block shadow is a costume, not a depth system.
-- Sparklines, progress rings and soft-shadowed rounded rectangles standing in for
-  content.
-- Monospace as a costume for "technical" rather than for code, data or
-  measurement.
-- A system display face as the display voice of an own-world page. Source a face
-  whose character matches the direction; the closest installed font is a failure,
-  not a fallback.
-- Unicode glyphs or emoji standing in for an icon system. Icons are drawn — from a
-  real library or authored SVG — in one consistent stroke and weight.
-- Geometric masks standing in for organic contours. A circle or polygon cutout
-  approximating a photographic subject's edge reads worse than omitting it.
-- Light or dark picked by category. Pick it from the use scene: who, where, under
-  what ambient light.
-- Aggressive gradient backgrounds; emoji anywhere the brand does not already use
-  them.
+## Drawing
 
-The floor holds the mechanics; it never picks the direction. With every check
-green, spend the design on the committed world — and when torn between refined
-and committed, commit.
+- Code draws type, diagrams, charts, patterns, plans, maps and real interfaces well. Animals,
+  people and objects put together from ellipses look like clip art. Draw them as one careful
+  outline, a cross-section, a crop or a silhouette, or choose another idea.
+- Icons come from one set with one stroke weight. Do not use emoji or text characters as icons.
+
+## Words
+
+- Write from the reader's side: what they get, what they do, what happens next. Be specific,
+  and say each thing once.
+- A button names its result and keeps that name afterwards: "Publish", then "Published".
+- A page has one primary action. It may appear more than once.
+
+## States and details
+
+- Draw every state: hover, keyboard focus, pressed, disabled, waiting, error, empty, very long
+  content. People can reach each one by using the page.
+- Content is visible without scripts and before any animation.
+- Style what the browser draws: selection, caret, scrollbars, focus ring, underlines.
+- Shadows have an offset and a soft blur. Nested corners are concentric.
+
+## Defaults to catch in your own draft
+
+These appear whatever the subject is. Each is fine when the brief asks for it or the idea needs
+it. If you did not choose it on purpose, replace the choice itself. Another shade of it is still
+the same default.
+
+- A cream background with a high-contrast serif and terracotta. Near-black with a single neon
+  color. Cobalt or navy with warm yellow and a chunky sans serif, which is what comes next once
+  you avoid the first two.
+- One word of the headline in italics or in another color.
+- A small label above a heading, 01/02/03 on things that are not a sequence, "A · B · C" lines,
+  an arrow after every link, monospace for text that is not code or data.
+- A page cut into equal cards of icon, heading and text. Cards inside cards. One radius and one
+  soft shadow on everything.
+- A hero made of a big number and small stats. Gradient text, glass, a colored bar down one edge
+  of a rounded card, a hover lift on every card, the same fade-in on every section.
+- Inter, Roboto, Arial, the system font, Georgia, Playfair Display, Fraunces, DM Sans, Space
+  Grotesk, Bricolage Grotesque or Unbounded as the display face of a page that needs character.
+  Product interfaces and long reading may use a plain face.
+- Copy that would fit any business.

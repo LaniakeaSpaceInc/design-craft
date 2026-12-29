@@ -1,95 +1,60 @@
 # Motion
 
-Use motion to explain state, relationship and hierarchy, or to create one authored
-moment the surface has earned. Decoration without purpose is animation debt — and
-scattered effects are the single clearest tell of a generated design.
+Use motion to answer an action, to explain a change of state or place, or for the one moment the
+page is remembered by. If nothing would be lost without it, leave it out.
 
-## Decide whether it moves at all
-
-Animate only where motion would acknowledge an action, make a state change or
-spatial relationship legible, preserve continuity through navigation or layout
-change, direct attention at a meaningful moment, or embody the committed world.
-Do not animate a static area merely because it exists.
-
-Then check how often the person will see it. Frequency overrules taste:
+## How often will they see it
 
 | Seen | Motion |
 |---|---|
-| 100+ times a day, or triggered from the keyboard | none — it only adds delay |
-| tens of times a day | press and color feedback, nothing that travels |
-| occasionally (modal, drawer, toast) | the standard values below |
-| rarely or once (first run, milestone) | room for the focal moment |
+| a hundred times a day, or started from the keyboard | none, it only adds delay |
+| tens of times a day | press and color feedback, nothing travels |
+| now and then: a dialog, a drawer, a toast | the values below |
+| once: first run, a milestone, the opening of a page | the one memorable moment |
 
-## One focal moment
+Take that moment from the subject and the idea of the page. The same fade on every section does
+not count.
 
-An orchestrated moment lands harder than scattered micro-interactions. The focal
-moment must come from *this* product and *this* concept — a generic fade-and-rise,
-hover lift, parallax layer or scroll reveal is not a thesis. And the same entrance
-applied identically to every section is the absence of a thesis.
+## Values
 
-## Timing and easing
-
-Define durations and curves once as tokens and use them everywhere; two popovers
-that open at different speeds read as two products. An existing product's motion
-tokens win over the values here.
+Use the product's own motion tokens if it has them. Otherwise set these once as tokens.
 
 | What moves | Duration |
 |---|---|
-| button press | 100–160ms |
-| tooltip, small popover | 125–200ms |
-| dropdown, select | 150–250ms |
-| modal, drawer, layout change | 200–400ms |
-| deliberately authored focal entrance | 500–800ms |
+| button press | 100-160ms |
+| tooltip, small popover | 125-200ms |
+| dropdown, select | 150-250ms |
+| dialog, drawer, layout change | 200-500ms, by the distance covered |
+| memorable moment | 500-800ms |
 
-| Kind of movement | Curve |
+| Movement | Curve |
 |---|---|
-| entering or leaving | strong ease-out, `cubic-bezier(0.16, 1, 0.3, 1)` |
-| traveling or morphing on screen | strong ease-in-out, `cubic-bezier(0.77, 0, 0.175, 1)` |
-| hover and color change | `ease` |
-| constant motion | `linear` |
+| entering or leaving | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| traveling or changing shape on screen | `cubic-bezier(0.77, 0, 0.175, 1)` |
+| hover and color | `ease` |
+| constant | `linear` |
 
-Exit faster than entrance. Never `ease-in` on UI: it starts slow, exactly when the
-person is watching for a response. Never bounce or elastic by reflex.
+Exits are faster than entrances. `ease-in` feels late on interface elements, because it starts
+slowest when the person is watching. Use bounce only for something the hand threw.
 
-## Press and hover
+## Mechanics
 
-- **Press:** `scale(0.97)` on `:active`. A control that does not react to the press
-  feels broken even when the action is fast.
-- **Hover:** put hover motion inside `@media (hover: hover) and (pointer: fine)`;
-  on touch it sticks after the tap.
+- Press: `scale(0.97)` on `:active`. Hover motion goes inside
+  `@media (hover: hover) and (pointer: fine)`.
+- Enter from about `scale(0.95)` with opacity, never from `scale(0)`. A popover grows from its
+  trigger (`transform-origin`), a dialog from its center.
+- Animate transform and opacity. Blur, clip-path and masks are fine while they stay smooth.
+  Width, height and margins usually stutter.
+- Use transitions for anything that can be triggered again halfway. Keyframes restart.
+- `prefers-reduced-motion` keeps opacity, color and state changes and drops the travel. Check
+  scripts as well as CSS.
+- Loops stop when off screen. Anything that plays by itself for more than five seconds has a
+  pause control.
 
 ## Gestures
 
-- The element tracks the finger 1:1; on release, a spring inherits the velocity.
-  Springs belong here because they can be caught and redirected mid-flight. Keep
-  bounce at 0–0.2.
-- Judge a swipe by velocity as well as distance: a quick flick (above ~0.11px/ms)
-  dismisses even when it was short.
-- Past a boundary, resist progressively instead of stopping dead.
-
-## Rules that do not bend
-
-- Transform and opacity are reliable foundations, not the whole palette: blur,
-  `backdrop-filter`, `clip-path`, mask and shadow belong to it too when they stay
-  smooth. Never casually animate `width`, `height`, `top`, `left` or margins — use
-  FLIP, transforms or grid techniques.
-- Never `transition: all` — list properties explicitly.
-- Set a correct `transform-origin`: the trigger's edge for a popover or menu, the
-  center for a modal.
-- Content is visible in the default state, so a failed script never hides the page.
-- Every animation has a `prefers-reduced-motion` path with an *intentional*
-  alternative: remove spatial movement, keep the opacity, color and state
-  transitions that carry meaning. Reduced motion means fewer and gentler, not none.
-- Motion is interruptible and behaves correctly on repeat. Use transitions for
-  anything that can be retriggered quickly; keyframes restart from zero.
-- Any non-essential loop stops when offscreen or hidden. Autoplaying motion longer
-  than 5s alongside other content needs a pause, stop or hide control.
-- Bound blur, filter, shadow and canvas work to isolated regions. Apply
-  `will-change` only during a known animation.
-- Prefer CSS over the Web Animations API over a JavaScript library. Do not add a
-  dependency for an effect the existing stack expresses cleanly.
-
-## Verify
-
-Removing an animation should lose meaning or authored character — not merely
-decoration. If nothing is lost, it was debt.
+- The element follows the finger one to one, and a spring inherits its speed on release.
+- Dismiss on distance or on speed. Take the speed of the last movement, and count it only if it
+  points toward the exit. A flick back returns the element, and so does a canceled touch.
+- Past a limit, resist more and more instead of stopping dead.
+- Every gesture has a button and a key that do the same.

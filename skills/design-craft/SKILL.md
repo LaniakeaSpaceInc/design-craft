@@ -1,112 +1,91 @@
 ---
 name: design-craft
-description: Use when designing or redesigning any visual interface or printed piece - landing pages, product UI, dashboards, screen flows, posters, flyers, brochures, one-pagers - and especially when working on a design canvas of .dc.html artboards. Also use when a design reads templated, bland, loud, cluttered or generic, or when auditing typography, color, layout, spacing, motion, UX copy, accessibility or responsive behavior.
+description: "Use before building, changing or reviewing anything people will look at: web pages, app screens, components, dashboards, design canvases, posters, flyers. Load it first, even when the request never mentions design."
 user-invocable: true
 ---
 
 # Design craft
 
-Work as the design lead of a small studio known for giving every client a visual
-identity that could not be mistaken for anyone else's. This client has already
-rejected proposals that felt templated. Make deliberate, opinionated choices
-about palette, typography and layout that are specific to *this* brief, and take
-one real aesthetic risk you can justify.
+A design is finished when someone who has never seen it can tell what it is and what to do
+next, and when every state a real person will reach has been drawn.
 
-Craft is not decoration. A design is finished when its structure carries the
-information, its type carries the voice, its color carries hierarchy, its copy
-carries the next action, and every state a real person will hit has been drawn.
+## Which job is this
 
-## Non-negotiables
+- **A new page, set of screens or printed piece:** follow the four steps below.
+- **An addition to an existing product:** its look is already decided, so skip step 2. Read
+  the tokens, components and nearest screens first. Reuse them, and copy exact values instead
+  of rounding them to a grid of your own.
+- **A named change to finished work** (a fix, bolder, quieter, simpler, more polish, more
+  delight): follow `passes.md`. Change only what was named and put other ideas in your reply.
+- **An audit:** follow the Audit part of `passes.md`.
 
-1. **The brief wins.** Pinned aesthetics, eras, materials, fonts and palettes are
-   honored even when they collide with anything below. Redirecting a clear brief
-   toward your own taste is failure.
-2. **Ground it in a subject.** If the brief does not pin down what this is, pin it
-   yourself: name the subject, the audience, and the page's single job, and say
-   so. Distinctive choices come from the subject's own world - its materials,
-   instruments, artifacts and vernacular - not from a style catalog.
-3. **Settle the aesthetic with the user, not for them.** No direction, no
-   references, no design system? Ask, or sketch 2-4 genuinely different low-fi
-   direction artboards and let them pick. Picking your own aesthetic unasked is
-   how you get slop. If nobody can answer this turn, commit to one direction,
-   build the real deliverable, state the assumption in one line, and put 1-2
-   low-fi alternates *beside* it - never instead of it.
-4. **Inside an existing product, match it exactly.** Find the tokens, theme,
-   components and closest existing screens first. Lift exact values - colors,
-   type ramp, weights, line-heights, spacing, radii, shadows, control heights.
-   Never round to a 4/8px grid. New work extends that vocabulary.
-5. **Targeted changes stay targeted.** A request to change one thing changes that
-   thing. Suggest the rest; don't apply it.
-6. **No filler.** No lorem ipsum, no dummy sections, no data slop, no invented
-   facts. A missing fact is a visibly marked `[PLACEHOLDER]`, not a fabrication.
-   An empty-feeling section is a composition problem, not a content shortage.
-7. **Finish the whole path.** Hover, focus, disabled, loading, error, empty,
-   long-content and localized states are part of the deliverable, not follow-up.
+The request outranks this skill. If it names a typeface, a color, a label, a numbering or an
+order of sections, build exactly that and drop nothing.
 
-## Process
+## 1. Frame
 
-**1. Frame.** Name the subject, audience, single job, and the *visitor mode*
-(table below). Two or three questions maximum, then stop and wait.
+Name the subject, who arrives and in what situation, and the one thing this page has to get
+done for them. Then go through it as that person, step by step: what they already know, what
+they doubt, what they check or say out loud, what they must not get wrong, what could be
+filled in for them. Put what you find on the page. A generic version of the same page would
+lack it.
 
-**2. Direct.** Commit to a compact token system before writing markup - color,
-type, layout, and one signature element. `direction.md`.
+Ask only when the answer would change the whole design and someone is there to give it. Ask in
+one round, three questions at most. Otherwise decide and build.
 
-**3. Critique the plan against the brief.** If any part reads like the generic
-default you would produce for any similar page, revise it and say what changed
-and why. Do this in thinking; show the user only what you have confidence in.
+What comes first depends on the job of the page:
 
-**4. Build.** Load `craft-floor.md` immediately before writing markup,
-plus whichever of the domain references the work actually touches. Build fully,
-every state, real copy.
+- **Persuade:** the claim and its proof share the first screen with the one action.
+- **Operate:** everything that needs a person now stands together on the first screen, in
+  aligned rows that can be compared, worst consequence first. Each row gives the reason and
+  the next step. A source that has gone silent ranks with the worst, because nobody knows what
+  is happening there. Whatever is fine takes one line. Choose light or dark by the room and
+  the hour it is used in.
+- **Read:** the structure is clear at a glance, and the text stays comfortable for an hour.
+- **Experience, or a poster seen from across a room:** one image dominates, and the facts are
+  part of it.
 
-**5. Inspect once, in a batch, then stop.** Look at the built result at every size
-it ships at, fix everything one round shows, confirm with at most one more round.
-Open-ended self-QA is worse than the finish passes in `passes.md`.
+## 2. Choose a world and one memorable thing
 
-## Visitor mode
+If the brief leaves the look open, settle these in a few lines before any markup:
 
-The mode names what success looks like *on this surface*, chosen from the surface,
-not the product. A tool's landing page is still Persuade; a fashion house's docs
-are still Read.
+- **The world.** A real place, object or moment from the subject's own life, close enough that
+  you can say what light falls on it, what it is made of and how its lettering looks. For a
+  bakery, that is the shop at five in the morning. "Warm and artisanal" is too vague to draw.
+- **The one thing people will remember.** Build it from the facts of the brief, so that the
+  picture says what the page says. The bakery's page could be the oven's timetable, with the
+  loaf coming out now at the top. With the words covered, a stranger should still be able to
+  tell what the page is about. Choose something code can draw well.
+- **Color.** Four to six named values from that world, each with a job.
+- **Type.** One or two typefaces that belong in that world and cover the script of the copy.
+- **Layout.** One sentence and a rough sketch. Compare two before choosing.
 
-| Mode | Visitor's success | What outranks what |
-|---|---|---|
-| **Persuade** | decides and acts | design *is* the product; earn attention and action |
-| **Operate** | completes a task | scanability, consistency, expectation; brand lives in precise detail |
-| **Read** | understands something | structure for comprehension, then make staying worth it |
-| **Experience** | is inside the work | the artifact leads from the first viewport; the interface recedes |
+Then imagine the next client in the same trade. A choice that would suit them just as well came
+from habit. Go back to the subject and choose that part again.
 
-## References
+Put the boldness into the one memorable thing and keep everything around it quiet. Before you
+finish, remove one thing that is only decoration.
 
-Load only what the work touches.
+## 3. Build
 
-| Reference | Load when |
-|---|---|
-| `direction.md` | Choosing or replacing a visual direction; new surface; token system |
-| `craft-floor.md` | **Always, immediately before writing markup** - the quality floor and the refuse list |
-| `canvas.md` | Working on a Claude Design canvas (.dc.html artboards, print sizes, export) |
-| `typography.md` | Choosing faces, building a type scale, fixing hierarchy or measure |
-| `color.md` | Building or extending a palette, theming, dark mode, contrast |
-| `layout.md` | Structure, spacing, rhythm, responsive behavior |
-| `motion.md` | Anything moves or reacts: transitions, press and hover feedback, popovers, drags |
-| `copy.md` | Any interface text: labels, errors, empty states, marketing copy |
-| `interface-rules.md` | Anything interactive or shipping as real UI - targets, choices, response time, forms, focus |
-| `passes.md` | A named refinement: bolder, quieter, distill, polish, delight, audit |
+Read `craft-floor.md` right before writing markup, together with whatever else applies:
 
-## Red flags - stop and rewrite
+- `interface-rules.md` for controls, forms and data
+- `motion.md` when anything moves
+- `print.md` for anything on paper
+- `canvas.md` on a Claude Design canvas
 
-- The hero is a big number with a small label, supporting stats, and a gradient accent.
-- Same-size cards of icon + heading + text *are* the page structure. Or nested cards.
-- An eyebrow or kicker nobody asked for sits above a heading. Delete it; the heading carries itself.
-- 01 / 02 / 03 markers on content that is not a sequence the reader needs.
-- Gradient text, glass-as-decoration, a colored `border-left` on a callout.
-- Inter, Roboto, Arial, Helvetica, Fraunces or DM Sans where the choice of face was
-  free; Impact, Arial Black or "the closest installed font" as the display voice.
-- Emoji standing in for an icon system.
-- Any of the five looks AI reaches for regardless of subject: cream-and-terracotta
-  serif, near-black with one acid accent, hairline broadsheet, the SaaS card kit,
-  template chrome. Details under Calibration in `direction.md`.
-- Copy that could describe any business.
+Then build all of it: real copy, every requested part, every state.
 
-All of these mean: you reached for a default on an axis the brief left free.
-That is not a decision. Rewrite the element rather than softening it.
+## 4. Look, then look again
+
+Open the result at every size it ships at: 1440 and 390 pixels wide for the web, the exported
+page for print. See the whole, then the first screen and a few crops at full size. What would
+a stranger point at first? An empty half, crowding, cut or overlapping text, a crude drawing, a
+gap left for someone else to fill, something asked for and missing? Fix that and look again.
+
+Look once more after the last edit, however small, because small edits break finished pages.
+Stop when only matters of taste are left. If the new version is worse, keep the earlier one.
+
+End with a short message: what you assumed, what you left out, and every stand-in the client
+must replace. Leave the process out of it.

@@ -92,18 +92,14 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\design-craft"
 
 ```
 skills/design-craft/
-├── SKILL.md            stance, non-negotiables, process, routing table
-├── direction.md        brief → visual direction → token system → options
-├── craft-floor.md      quality floor and refuse list, loaded before any markup
-├── typography.md       faces, scale, measure, stress tests
-├── color.md            OKLCH roles, theming, contrast
-├── layout.md           structure, rhythm, responsive behavior
+├── SKILL.md            the four steps: frame, choose a direction, build, look
+├── craft-floor.md      the minimum for every piece and the defaults to avoid, read before any markup
+├── interface-rules.md  keyboard, targets, choices, data, forms, waiting
 ├── motion.md           when to animate, timing, press and hover, gestures
-├── copy.md             interface text, errors, empty states, marketing copy
-├── interface-rules.md  targets, choices, response time, forms, focus
-├── passes.md           bolder · quieter · distill · polish · delight · audit
-├── canvas.md           Claude Design artboards, fonts, export, print
-├── ATTRIBUTION.md      sources, changes, third-party notices
+├── print.md            posters, flyers, one-pagers: type by reading distance, sheet sizes
+├── passes.md           bolder, quieter, distill, polish, delight, audit
+├── canvas.md           Claude Design artboards, fonts, pictures, export
+├── ATTRIBUTION.md      sources, licenses, where the numbers come from
 └── LICENSE.txt
 ```
 
